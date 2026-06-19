@@ -1,0 +1,60 @@
+{
+  "name": "calai",
+  "version": "1.0.0",
+  "description": "CalAI - 基于 Electron 的桌面端 AI 聊天客户端",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "start": "tsc -p tsconfig.main.json && concurrently \"cd src/renderer && npm run dev\" \"electron .\"",
+    "build-prod": "npm run build && npm run prepare-build && electron-builder --publish=never",
+    "build": "npm run build:renderer && npm run build:main",
+    "build:renderer": "cd src/renderer && npm run build",
+    "build:main": "tsc -p tsconfig.main.json",
+    "prepare-build": "node scripts/prepare-build.js",
+    "package:win": "npm run build-prod"
+  },
+  "keywords": ["electron", "ai", "chat", "deepseek", "openai", "claude"],
+  "author": "CalAI",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "typescript": "^5.3.2"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0"
+  },
+  "build": {
+    "appId": "com.calai.app",
+    "productName": "CalAI",
+    "directories": {
+      "app": "build/app",
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!src/**",
+      "!node_modules/.cache/**"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CalAI",
+      "artifactName": "CalAI-${version}-Setup.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
