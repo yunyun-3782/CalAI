@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Menu } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, shell } from 'electron';
 import * as path from 'path';
 import { Store } from './utils/store';
 import { ApiTester } from './utils/api-tester';
@@ -86,6 +86,12 @@ function setupIpcHandlers() {
 
   ipcMain.handle('update-conversation', (event, conversation) => {
     store.updateConversation(conversation);
+    return { success: true };
+  });
+
+  // 打开外部链接
+  ipcMain.handle('open-external', (event, url: string) => {
+    shell.openExternal(url);
     return { success: true };
   });
 

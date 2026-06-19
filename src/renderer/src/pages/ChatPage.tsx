@@ -355,7 +355,25 @@ export function ChatPage({ onNavigate }: ChatPageProps) {
                   <div className="message-bubble">
                     {message.role === 'assistant' ? (
                       <div className="markdown-body">
-                        <Markdown remarkPlugins={[remarkGfm]}>{message.content}</Markdown>
+                        <Markdown
+                          remarkPlugins={[remarkGfm]}
+                          components={{
+                            a: ({ href, children }) => (
+                              <a
+                                href="#"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  if (href) window.electronAPI.openExternal(href);
+                                }}
+                                style={{ color: 'var(--accent-primary)', cursor: 'pointer' }}
+                              >
+                                {children}
+                              </a>
+                            ),
+                          }}
+                        >
+                          {message.content}
+                        </Markdown>
                       </div>
                     ) : (
                       <div>{message.content}</div>

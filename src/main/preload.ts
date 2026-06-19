@@ -35,4 +35,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // 窗口控制
   windowMinimize: () => ipcRenderer.invoke('window-minimize'),
   windowClose: () => ipcRenderer.invoke('window-close'),
+
+  // 外部链接
+  openExternal: (url: string) => ipcRenderer.invoke('open-external', url),
 });

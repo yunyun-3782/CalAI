@@ -554,15 +554,12 @@ export function SettingsPage({ onThemeChange }: SettingsPageProps) {
                 <p>CAL AI 是一款基于 Electron 的桌面端 AI 聊天客户端。</p>
                 <p>支持 DeepSeek、OpenAI、Claude、XiaomiMimo 等主流 AI 模型。</p>
                 <p style={{ marginTop: 12 }}>
-                  <a
-                    href="https://www.caellab.com/2026/calai"
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
                     className="primary-btn"
-                    style={{ display: 'inline-flex', textDecoration: 'none' }}
+                    onClick={() => window.electronAPI.openExternal('https://www.caellab.com/2026/calai')}
                   >
                     访问官网
-                  </a>
+                  </button>
                 </p>
                 <p style={{ marginTop: 12, color: 'var(--text-dim)', fontSize: 12 }}>
                   Developed by 虚舟实验室 (CaelLab)

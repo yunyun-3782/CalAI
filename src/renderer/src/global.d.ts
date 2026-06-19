@@ -27,6 +27,9 @@ interface ElectronAPI {
   // 窗口控制
   windowMinimize: () => Promise<void>;
   windowClose: () => Promise<void>;
+
+  // 外部链接
+  openExternal: (url: string) => Promise<{ success: boolean }>;
 }
 
 declare global {
