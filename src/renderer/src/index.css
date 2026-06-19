@@ -186,6 +186,7 @@ select { cursor: pointer; appearance: none; }
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
+  -webkit-app-region: no-drag;
 }
 .titlebar-back-btn:hover {
   background: rgba(79, 195, 247, 0.12);
